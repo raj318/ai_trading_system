@@ -6,6 +6,8 @@
 
 **Status: early-stage project.** Some research and infrastructure components exist; the end-to-end workflow, broker connectivity, paper trading, and production safeguards are not yet complete. See [Current state](#current-state-and-roadmap).
 
+[![XERJ Corpus Hub contributor](https://hub.xerj.org/contributors/raj318/badge.svg)](https://hub.xerj.org/contributors/raj318)
+
 ## Why this project?
 
 Algorithmic traders often have to assemble data processing, research, strategy testing, and execution tools from separate projects. This project explores bringing those capabilities together in a modular workspace that developers can understand, adapt, and extend.
