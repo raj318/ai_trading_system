@@ -1,12 +1,12 @@
 # AI Trading System
 
+[![XERJ Corpus Hub contributor](https://hub.xerj.org/contributors/raj318/badge.svg)](https://hub.xerj.org/contributors/raj318)
+
 > An open-source toolkit in development for algorithmic traders who want to research, build, test, and eventually run their own trading strategies.
 
 **The goal is to provide an environment and modular tools—not to recommend strategies or make trading decisions for users.** Traders should be able to experiment with their own ideas, evaluate them, paper trade, and, as broker integrations and safeguards are developed, connect their own accounts and credentials to place orders themselves.
 
 **Status: early-stage project.** Some research and infrastructure components exist; the end-to-end workflow, broker connectivity, paper trading, and production safeguards are not yet complete. See [Current state](#current-state-and-roadmap).
-
-[![XERJ Corpus Hub contributor](https://hub.xerj.org/contributors/raj318/badge.svg)](https://hub.xerj.org/contributors/raj318)
 
 ## Why this project?
 
