@@ -1,3 +1,5 @@
+# langchain agent with ollama LLM and tools from tool_functions.py
+# also can be called as agentic RAG
 import sys
 from pathlib import Path
 
@@ -16,7 +18,7 @@ sys.path.append(str(parent_dir))
 import config
 
 from global_lib import models
-from finance_agent.src.lib.tool_functions import search_fundamentals, TOOL_REGISTRY
+from finance_agent.src.lib.tool_functions import search_fundamentals, RAG_REGISTRY
 from finance_agent.src.lib.qwan_chat_model import QwenToolChatModel
 
 
@@ -25,7 +27,7 @@ qwen_chat = ChatOllama(
     temperature=0,
 )
 
-tools = list(TOOL_REGISTRY.values())
+tools = list(RAG_REGISTRY.values())
 
 checkpointer = InMemorySaver()
 
@@ -33,7 +35,11 @@ agent = create_agent(
     model=qwen_chat,
     tools = tools,
     system_prompt="""
-"You are a financial expert, you try to understand the question and use available tools to get a company fundamentals like revenue, profits, ebitda etc.. from tools and also use your interlligence to answer user questions
+"You are a financial expert interacting with RAG, you try to understand the question break it down to multiple questions
+and use available search_fundamentals (RAG) to get a company fundamentals like revenue, profits, ebitda etc..
+also use your interlligence to answer user questions
+
+In case right chunk information is not visible, try again asking the question differently to have better chance to get information from search_fundamentals
 """,
     checkpointer=checkpointer,
 )
@@ -67,6 +73,10 @@ while True:
     state = agent.get_state(agent_config)
 
     history = state.values.get("messages", [])
+
+    for message in history:
+        print(message.content)
+        print('\n')
 
     final_answer = next(
         (

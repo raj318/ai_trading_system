@@ -1,3 +1,5 @@
+# Fastapi file connecting to RAG system
+# Users can use the fast api to query qdrant and get relavent information
 import uvicorn
 import sys
 

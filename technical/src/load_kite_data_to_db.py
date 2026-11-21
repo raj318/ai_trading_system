@@ -2,6 +2,7 @@ from pathlib import Path
 import pandas as pd
 import plotly.graph_objects as go
 import datetime
+import time
 
 import sys
 
@@ -94,7 +95,7 @@ class LoadData():
         self.connect_api()
         print(f"years = {years}")
         records = self.download_company_data(company, years=years)
-        self.save_to_csv(company, years, records, interval='day')
+        # self.save_to_csv(company, years, records, interval='day')
         self.save_to_parquet(company, years, records, interval='5min')
         # self.plot_kite_data(records, company)
 
@@ -125,10 +126,50 @@ def main():
     # create sql DB
     # load the data
     # validate the data
-    company = 'reliance'
-    data_downloader = LoadData(kite_connect.KiteConnectAPI)
-    # data_downloader.sync_to_latest(company=company)
-    data_downloader.download_data(company=company, years=15)
+    company_list = ['powergrid', 'hindalco', 'shriramfin', 'sbin', 'tataconsum', 'infy', 'nestleind', 'jswsteel', 'reliance', 'axisbank', 'dreddy', 'sunpharma', 'infy', 'hdfclife', 'hdfcbank', 'bajfinance']
+    company_list = ['drreddy', 'sunpharma', 'infy', 'hdfclife', 'hdfcbank', 'bajfinance']
+    company_list = [
+    # 'adanient',
+    # 'adaniports',
+    # 'apollohosp',
+    # 'asianpaint',
+    # 'bajaj-auto',
+    # 'bajajfinsv',
+    'bel',
+    'bhartiartl',
+    'bse',
+    'cipla',
+    'coalindia',
+    'eichermot',
+    'eternal',
+    'grasim',
+    'hcltech',
+    'hindunilvr',
+    'icicibank',
+    'indigo',
+    'itc',
+    'jiofin',
+    'kotakbank',
+    'lt',
+    'm&m',
+    'maruti',
+    'maxhealth',
+    'ntpc',
+    'ongc',
+    'sbilife',
+    'tatasteel',
+    'tcs',
+    'techm',
+    'titan',
+    'tmpv',
+    'trent',
+    'ultracemco'
+]
+    for company in company_list:
+        data_downloader = LoadData(kite_connect.KiteConnectAPI)
+        # data_downloader.sync_to_latest(company=company)
+        data_downloader.download_data(company=company, years=15)
+        time.sleep(5)
 
 if __name__ == "__main__":
     main()

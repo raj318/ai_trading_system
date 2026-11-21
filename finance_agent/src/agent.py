@@ -91,7 +91,6 @@ def invoke_query_stream(query):
 
 def print_response(result):
     if result:
-        print(result['messages'][-1])
         print(f"AI: {result['messages'][-1].content}")
 
 def start_conversation():
@@ -115,6 +114,6 @@ def invoke_single_command(query):
 
 
 if __name__ == "__main__":
-    # start_conversation()
-    invoke_single_command("Create a buy strategy when the 9-period EMA crosses above the 21-period EMA AND the 14-period RSI is greater than 50."
-"Generate a sell signal when RSI crosses below 70.")
+    start_conversation()
+    # invoke_single_command("Create a buy strategy when the 9-period EMA crosses above the 21-period EMA AND the 14-period RSI is greater than 50."
+# "Generate a sell signal when RSI crosses below 70.")

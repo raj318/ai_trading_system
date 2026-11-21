@@ -70,8 +70,6 @@ def get_user_input(message) -> str:
 @tool(args_schema=pydantic_models.StrategyConfig)
 def get_backtesting_engine_results(**json_schema) -> str:
     """Passes the fully assembled JSON strategy schema to perform backtesting and return results."""
-    print("Getting Backtesting engine!")
-    print(f"json schema inside the tool = {json_schema}")
     back_testing =  backtesting.BackTesting()
     results = back_testing.execute(json_schema)
     return results
@@ -79,20 +77,24 @@ def get_backtesting_engine_results(**json_schema) -> str:
 @tool(args_schema=pydantic_models.AllIndicatorConfig)
 def get_indicator_schema(**json_schema) -> str:
     """Generates and returns the indicators JSON schema based on required technical indicators."""
-    print(f"calling indicator schema")
+    # print(f"calling indicator schema")
     return json_schema
 
 @tool(args_schema=pydantic_models.AllConditions)
 def get_conditions_schema(**json_schema) -> str:
     """Generates and returns the condition rules JSON schema matching the created indicator IDs."""
-    print(f"calling conditions schema")
+    # print(f"calling conditions schema")
     return json_schema
 
 @tool(args_schema=pydantic_models.SignalConfig)
 def get_signal_schema(**json_schema) -> str:
     """Generates and returns the buy/sell signals JSON schema matching the condition IDs."""
-    print(f"calling signal schema")
+    # print(f"calling signal schema")
     return json_schema
+
+RAG_REGISTRY = {
+    'search_fundamentals': search_fundamentals
+}
 
 TOOL_REGISTRY = {
     'search_fundamentals': search_fundamentals,

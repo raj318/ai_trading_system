@@ -6,7 +6,6 @@ from typing import Dict, Any, List, Set
 
 current_file = Path(__file__).resolve()
 parent_dir = current_file.parent.parent
-print(f"parent dir = {parent_dir}")
 sys.path.append(str(parent_dir))
 
 from technical.src.lib import signals, indicators, duck_db, trading_execution_tools
@@ -164,13 +163,11 @@ class BackTesting():
         }
 
     def execute(self, json_schema):
-        print(f"json schema ={json_schema}\n\n\n")
         result = self.inspect_strategy_pipeline(json_schema)
-        print(f"validation status = {result}")
+        # print(f"validation status = {result}")
         if not result['valid']:
             return result['llm_error_message']
         # return "no code to execute, please inform the user"
-        print(f"found the result!!")
         data = self.get_data(company='reliance', period_years=15)
         buy_id = None
         sell_id = None
@@ -180,10 +177,8 @@ class BackTesting():
                 data[indicator.input],
                 indicator.parameters.period
             )
-            print(data.columns)
 
         for condition in json_schema['conditions']:
-            print(f"condition = {condition}")
             if isinstance(condition.parameters.right, int) or (isinstance(condition.parameters.right, str) and condition.parameters.right.isdigit()):
                 right = condition.parameters.right
             else:
@@ -193,9 +188,7 @@ class BackTesting():
                 data[condition.parameters.left],
                 right,
             )
-            print(data.columns)
         for signal in json_schema['signals']:
-            print(f"signal. = {signal}")
             if signal.parameters.action == 'BUY':
                 buy_id = signal.id
             if signal.parameters.action == 'SELL':
@@ -207,7 +200,6 @@ class BackTesting():
                                     data[signal.parameters.right],
                                     signal.parameters.action,
                                 )
-            print(data.columns)
 
         return self.calculate_performance_with_buy_sell_signal(data, buy_id, sell_id)
         # return "still the execution code is not available!"
@@ -237,14 +229,11 @@ class BackTesting():
             if buy == 'BUY':
                 self.perf['total_trades'] += 0.5
                 entry_price = price
-                # print(f"buy price at = {entry_price}")
             if sell == 'SELL':
                 self.perf['total_trades'] += 0.5
                 sell_price = price
-                # print(f"sell price = {sell_price}")
                 if entry_price:
                     profit = sell_price - entry_price
-                    # print(f"profit = {profit}")
                     if profit > 0:
                         self.perf['profit_trades'] += 1
                         self.perf['profit_made'] += profit
@@ -269,15 +258,14 @@ class BackTesting():
                 sell_price = signal.evidence.price
                 if entry_price:
                     profit = sell_price - entry_price
-                    # print(f"profit = {profit}")
                     if profit > 0:
                         self.perf['profit_trades'] += 1
                         self.perf['profit_made'] += profit
                     else:
                         self.perf['loss_trades'] += 1
                         self.perf['loss_made'] += abs(profit)
-                else:
-                    print(f"Ignoring SELL trigger without BUY!")
+                # else:
+                #     print(f"Ignoring SELL trigger without BUY!")
         self.perf['net_profit'] = self.perf['profit_made'] - self.perf['loss_made']
         return self.perf
 
@@ -294,13 +282,12 @@ def get_perfomance_of_strategy(company, sma_slow, sma_fast):
                     sma_fast=sma_fast
                 )
     performance = bt.calculate_performance_in_one_signal(signal_data)
-    print(f" performance = {performance}")
 
 def main():
     bt = BackTesting()
     signal_data = bt.get_signals_for_sma_crossover(company="reliance", sma_slow=30, sma_fast=10)
     performance = bt.calculate_performance_with_buy_sell_signal(signal_data, signal_data)
-    print(f" performance = {performance}")
+    # print(f" performance = {performance}")
 
 if __name__ == "__main__":
 

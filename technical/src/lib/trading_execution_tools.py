@@ -181,7 +181,7 @@ class TradingEngineRegistry:
             "I_EMA": cls.I_EMA,
             "I_SMA": cls.I_SMA,
             "I_RSI": cls.I_RSI,
-            "I_MACD": cls.I_MACD,
+            # "I_MACD": cls.I_MACD,
 
             # Conditions
             "C_CROSS_ABOVE": cls.C_CROSS_ABOVE,

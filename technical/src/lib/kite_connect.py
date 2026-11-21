@@ -2,7 +2,9 @@ import pandas as pd
 import logging
 from datetime import datetime
 import time
+import sys
 from typing import Dict, Any, List, Optional
+from kiteconnect.exceptions import InputException
 from technical.src.lib.kite_utils import (
     initialize_kite,
     get_instrument_token,
@@ -146,13 +148,16 @@ class KiteConnectAPI:
         all_data = []
         for start_date, end_date in date_intervals:
             print(f"Downloading = {start_date}")
-            
-            records = self.kite.historical_data(
-                        instrument_token=inst,
-                        from_date=start_date,
-                        to_date=end_date,
-                        interval="5minute"
-                    )
+            try:
+                records = self.kite.historical_data(
+                            instrument_token=inst,
+                            from_date=start_date,
+                            to_date=end_date,
+                            interval="5minute"
+                        )
+            except InputException as err:
+                print(f"One of the input to self.kite.historical_data is not correct! {str(err)}")
+                sys.exit()
             all_data.extend(records)
             time.sleep(0.2)
                 
